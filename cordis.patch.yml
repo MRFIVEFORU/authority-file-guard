@@ -1,0 +1,28 @@
+# 本 bundle 不需要自己的 patch 层：它只注册三个监听器（见 src/index.js）：
+#   tools/pre-execute         → readonly 闸、lease 闸
+#   tools/post-execute        → 刷新"本会话看过的这一版"基线
+#   workspace/session-activity → archive 闸（归档前多报一条）
+#
+# 装载方式（手动两步）：
+#   1) 建 junction（Windows 示例；或直接 npm i / file: 依赖）：
+#        New-Item -ItemType Junction -Path "$env:USERPROFILE\.dsh\profiles\web\node_modules\authority-file-guard" -Target "<你的 authority-file-guard 目录>"
+#   2) 在 profile 的 cordis.patch.yml 末尾加一段（配置按需改）：
+#        - insert:
+#            - id: authority-file-guard
+#              name: authority-file-guard
+#              config:
+#                files: ['SELF.md']
+#                workingDir: 'D:\your-workspace'
+#                readonly:
+#                  enabled: true
+#                  allowSessionPrefixes: ['session-']   # 只允许这些会话前缀写
+#                lease:
+#                  enabled: true
+#                archive:
+#                  enabled: true
+#                  maxGapMinutes: 10
+#   3) 重启宿主才生效（插件在启动时装载，不热加载）。
+#
+# 回滚：删掉 patch 里那一节 + 删 junction（Remove-Item，不带 -Recurse）；
+#       或把 config.enabled 置 false（一个字不拦）。
+[]

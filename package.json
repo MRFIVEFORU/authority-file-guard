@@ -1,0 +1,31 @@
+{
+  "name": "authority-file-guard",
+  "version": "0.1.0",
+  "license": "MIT",
+  "type": "module",
+  "description": "DSH plugin: three gates for one authority file shared by several writers — readonly deny, per-session baseline CAS (lease), archive-time staleness check",
+  "exports": {
+    ".": "./src/index.js",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "meta": {
+    "title": "权威文件闸（DSH 侧）",
+    "description": "一个权威文件 + 多个写者：只读闸（只能另存候选）／每会话基线 CAS（防静默覆盖）／归档前检查（没写到末尾就别归档）。三道各自可开关，0 依赖。"
+  },
+  "scripts": {
+    "test": "node test.mjs"
+  },
+  "files": [
+    "src/index.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  }
+}
