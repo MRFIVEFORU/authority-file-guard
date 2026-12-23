@@ -514,7 +514,7 @@ export function apply(ctx, config) {
     return next();
   };
 
-  // ③ 归档前：问她该不该放行
+  // ③ 归档前：判断该不该放行
   const onActivity = async (request, next) => {
     const others = await next();
     if (cfg.enabled === false || cfg.archive.enabled === false) return others;
