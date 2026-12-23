@@ -23,6 +23,7 @@
   "files": [
     "src/index.js",
     "cordis.patch.yml",
+    "test.mjs",
     "README.md",
     "LICENSE"
   ],
